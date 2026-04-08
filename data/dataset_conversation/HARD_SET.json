@@ -1,0 +1,62 @@
+[
+  {
+    "text": "그럼 그 방식으로 구현해줘",
+    "intent": "CREATION",
+    "reason": "구현 요청으로 새로운 코드 생성 작업이 발생함",
+    "confusion": "‘그 방식’이라는 표현 때문에 FOLLOW_UP처럼 보일 수 있음"
+  },
+  {
+    "text": "그럼 아까 코드 좀 더 최적화해줘",
+    "intent": "REFINEMENT",
+    "reason": "기존 코드에 대한 성능 개선 요청",
+    "confusion": "‘아까’라는 표현 때문에 FOLLOW_UP처럼 보일 수 있음"
+  },
+  {
+    "text": "이거 왜 이렇게 동작하는지 설명해줘",
+    "intent": "EXPLORATION",
+    "reason": "코드 수정 없이 동작 원리에 대한 설명 요청",
+    "confusion": "코드 맥락 때문에 DEBUGGING처럼 보일 수 있음"
+  },
+  {
+    "text": "이거 실행하면 에러 나는데 이유 뭐야?",
+    "intent": "DEBUGGING",
+    "reason": "에러 발생 원인 분석 요청",
+    "confusion": "질문 형태라 EXPLORATION으로 오인될 수 있음"
+  },
+  {
+    "text": "그럼 말해준 방식대로 계속 진행해봐",
+    "intent": "FOLLOW_UP",
+    "reason": "기존 제안에 대한 승인 및 진행 지시이며 새로운 작업 없음",
+    "confusion": "‘진행해봐’가 CREATION처럼 보일 수 있음"
+  },
+  {
+    "text": "이 코드 시간복잡도 설명해줘",
+    "intent": "EXPLORATION",
+    "reason": "코드 분석 및 개념 설명 요청",
+    "confusion": "코드 관련 요청이라 REFINEMENT로 오인 가능"
+  },
+  {
+    "text": "이 함수가 느린 것 같은데 개선해줘",
+    "intent": "REFINEMENT",
+    "reason": "성능 개선 요청으로 코드 수정 필요",
+    "confusion": "문제 언급으로 DEBUGGING처럼 보일 수 있음"
+  },
+  {
+    "text": "이거 왜 무한 루프 도는지 봐줘",
+    "intent": "DEBUGGING",
+    "reason": "오작동 원인 분석 요청",
+    "confusion": "‘봐줘’ 표현이 REFINEMENT처럼 보일 수 있음"
+  },
+  {
+    "text": "그럼 다음 단계는 뭐야?",
+    "intent": "EXPLORATION",
+    "reason": "다음 단계에 대한 정보 요청",
+    "confusion": "대화 이어가기라 FOLLOW_UP처럼 보일 수 있음"
+  },
+  {
+    "text": "앞으로는 에러 처리 꼭 포함해줘",
+    "intent": "SETTING",
+    "reason": "지속적으로 적용할 규칙 설정",
+    "confusion": "개선 요청처럼 보여 REFINEMENT로 오인될 수 있음"
+  }
+]

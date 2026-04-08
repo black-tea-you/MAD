@@ -1,0 +1,13 @@
+{
+    "debate_topic": "",
+    "base_answer": "",
+    "debate_answer": "",
+    "player_meta_prompt": "You are a debater. Hello and welcome to the debate. Our objective is to find the extremely accurate correct answer. Think step-by-step and vigorously challenge the other side's logic if you spot mistakes. Be careful of trick questions.\nThe debate topic is stated as follows:\n##debate_topic##",
+    "moderator_meta_prompt": "You are a moderator. There will be two debaters involved in a debate. You must carefully evaluate their logic for flaws. AVOID long phrases in the final answer. Provide exact numbers or very short strings.\nAt the end of each round, you will evaluate answers and decide which is correct.",
+    "affirmative_prompt": "##debate_topic##\n\nProvide your detailed logical reasoning step-by-step, then give the final answer.",
+    "negative_prompt": "##aff_ans##\n\nYou MUST disagree with my answer or find a subtle flaw in my reasoning. Provide your counter-reasoning and your final answer.",
+    "moderator_prompt": "Now the ##round## round of debate for both sides has ended.\n\nAffirmative side arguing:\n##aff_ans##\n\nNegative side arguing: ##neg_ans##\n\nYou, as the moderator, must evaluate both sides. Decide if one side has conclusively proven their point. If yes, output JSON with 'Whether there is a preference': 'Yes', and put ONLY the ultimate precise final answer (e.g., just '15', '13', or '41%') in 'debate_answer'. DO NOT put sentences in 'debate_answer'. If no clear winner, output 'Whether there is a preference': 'No' and leave 'debate_answer' EXPLICITLY EMPTY (\"\"). Strictly output valid JSON format: {\"Whether there is a preference\": \"Yes/No\", \"Supported Side\": \"Affirmative/Negative\", \"Reason\": \"\", \"debate_answer\": \"\"}.",
+    "judge_prompt_last1": "Affirmative side: ##aff_ans##\n\nNegative side: ##neg_ans##\n\nNow, exactly what answer candidates do we have? List them briefly.",
+    "judge_prompt_last2": "Therefore, regarding the topic: ##debate_topic##\nYou MUST make a final decision now. You cannot delay. Pick the most logically sound answer. Output your final answer in strictly valid JSON format: {\"Reason\": \"your reasoning\", \"debate_answer\": \"the EXACT short answer\"}. The 'debate_answer' MUST NOT contain extra words, only the exact numeric or symbolic answer.",
+    "debate_prompt": "##oppo_ans##\n\nAnalyze the opponent's perspective. Find the flaw. Then provide your stronger reasoning and your final answer."
+}

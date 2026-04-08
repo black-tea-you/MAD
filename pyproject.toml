@@ -1,0 +1,17 @@
+[project]
+name = "multi-agents-debate"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "backoff>=2.2.1",
+    "datasets>=4.8.4",
+    "langcodes>=3.5.1",
+    "language-data>=1.4.0",
+    "openai>=1.0.0",
+    "pandas>=3.0.2",
+    "python-dotenv>=1.2.2",
+    "tiktoken>=0.7.0",
+    "tqdm>=4.67.3",
+]
