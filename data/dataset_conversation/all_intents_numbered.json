@@ -1,0 +1,812 @@
+[
+  {
+    "id": 1,
+    "text": "Python으로 퀵소트 함수 구현해줘",
+    "intent": "CREATION",
+    "source": "CREATION.json"
+  },
+  {
+    "id": 2,
+    "text": "Java로 싱글톤 패턴 코드 작성해줘",
+    "intent": "CREATION",
+    "source": "CREATION.json"
+  },
+  {
+    "id": 3,
+    "text": "Kotlin으로 간단한 REST API 클라이언트 만들어줘",
+    "intent": "CREATION",
+    "source": "CREATION.json"
+  },
+  {
+    "id": 4,
+    "text": "C++로 이진 트리 삽입 함수 구현해줘",
+    "intent": "CREATION",
+    "source": "CREATION.json"
+  },
+  {
+    "id": 5,
+    "text": "JavaScript로 throttle 함수 만들어줘",
+    "intent": "CREATION",
+    "source": "CREATION.json"
+  },
+  {
+    "id": 6,
+    "text": "Python으로 JSON 파일 읽고 파싱하는 코드 작성해줘",
+    "intent": "CREATION",
+    "source": "CREATION.json"
+  },
+  {
+    "id": 7,
+    "text": "Go로 간단한 TCP 서버 코드 짜줘",
+    "intent": "CREATION",
+    "source": "CREATION.json"
+  },
+  {
+    "id": 8,
+    "text": "Rust로 벡터 합 계산하는 함수 만들어줘",
+    "intent": "CREATION",
+    "source": "CREATION.json"
+  },
+  {
+    "id": 9,
+    "text": "Spring Boot로 간단한 GET API 만들어줘",
+    "intent": "CREATION",
+    "source": "CREATION.json"
+  },
+  {
+    "id": 10,
+    "text": "Python으로 팩토리얼 함수 재귀로 구현해줘",
+    "intent": "CREATION",
+    "source": "CREATION.json"
+  },
+  {
+    "id": 11,
+    "text": "Python으로 간단한 URL 크롤러를 만들어줘.\n입력으로 시작 URL을 주면 해당 페이지에서 모든 링크를 수집하고, 중복 URL은 제거해야 해.\n또한 최대 2 depth까지만 탐색하도록 제한하고, 요청 실패 시 재시도 로직도 포함해줘.",
+    "intent": "CREATION",
+    "source": "CREATION.json"
+  },
+  {
+    "id": 12,
+    "text": "Spring Boot를 사용해서 간단한 회원 관리 REST API를 만들어줘.\n회원은 id, name, email 필드를 가지고 있어야 하고, CRUD 기능이 모두 필요해.\n추가로 이메일 형식 검증과 중복 이메일 방지 로직도 포함해줘.",
+    "intent": "CREATION",
+    "source": "CREATION.json"
+  },
+  {
+    "id": 13,
+    "text": "JavaScript(Node.js)로 파일 업로드 서버를 구현해줘.\n사용자가 이미지를 업로드하면 서버에 저장하고, 파일 크기는 5MB 이하로 제한해야 해.\n또한 업로드된 파일의 확장자가 jpg, png인지 검증하고, 잘못된 경우 에러를 반환하도록 해줘.",
+    "intent": "CREATION",
+    "source": "CREATION.json"
+  },
+  {
+    "id": 14,
+    "text": "Python으로 BFS를 사용해서 최단 경로를 찾는 프로그램을 작성해줘.\n그래프는 인접 리스트로 주어지고, 시작 노드와 목표 노드가 입력으로 들어와.\n경로가 존재하지 않을 경우 예외 처리를 포함하고, 최단 경로를 리스트 형태로 반환하도록 해줘.",
+    "intent": "CREATION",
+    "source": "CREATION.json"
+  },
+  {
+    "id": 15,
+    "text": "Kotlin으로 간단한 Android 로그인 화면을 구현해줘.\n이메일과 비밀번호 입력 필드를 포함하고, 로그인 버튼 클릭 시 입력값이 비어있는지 검증해야 해.\n또한 ViewModel을 사용해서 상태를 관리하고, 성공/실패 결과를 UI에 반영하도록 구성해줘.\nCREATION - 복합형 5개\n(다른 의도 요소가 섞였지만 “실제 라벨은 CREATION”)",
+    "intent": "CREATION",
+    "source": "CREATION.json"
+  },
+  {
+    "id": 16,
+    "text": "이진 탐색이 어떻게 동작하는지는 대충 아는데,\nPython으로 실제 사용할 수 있는 함수 형태로 구현해줘.",
+    "intent": "CREATION",
+    "source": "CREATION.json"
+  },
+  {
+    "id": 17,
+    "text": "예전에 비슷한 코드 본 적은 있는데 기억이 잘 안 나서 그런데,\nJava로 LRU 캐시를 새로 구현해줄 수 있어?",
+    "intent": "CREATION",
+    "source": "CREATION.json"
+  },
+  {
+    "id": 18,
+    "text": "DFS랑 BFS 차이는 알겠는데,\n그래프에서 DFS로 탐색하는 코드 하나만 간단하게 짜줘.",
+    "intent": "CREATION",
+    "source": "CREATION.json"
+  },
+  {
+    "id": 19,
+    "text": "내가 전에 짠 코드가 있긴 한데 지금은 없어서,\nPython으로 중복 제거하는 함수 다시 하나 만들어줘.",
+    "intent": "CREATION",
+    "source": "CREATION.json"
+  },
+  {
+    "id": 20,
+    "text": "성능 좋은 정렬 알고리즘 쓰는 게 좋다고 들었는데,\nC++로 퀵소트 직접 구현한 코드 보여줄 수 있어?",
+    "intent": "CREATION",
+    "source": "CREATION.json"
+  },
+  {
+    "id": 21,
+    "text": "이 코드에서 왜 KeyError가 나는지 알려줘",
+    "intent": "DEBUGGING",
+    "source": "DEBUGGING.json"
+  },
+  {
+    "id": 22,
+    "text": "실행하면 NullPointerException 발생하는데 원인 뭐야?",
+    "intent": "DEBUGGING",
+    "source": "DEBUGGING.json"
+  },
+  {
+    "id": 23,
+    "text": "이 함수가 항상 None을 반환하는 이유가 뭐야?",
+    "intent": "DEBUGGING",
+    "source": "DEBUGGING.json"
+  },
+  {
+    "id": 24,
+    "text": "리스트 인덱스 에러가 나는데 어디가 문제야?",
+    "intent": "DEBUGGING",
+    "source": "DEBUGGING.json"
+  },
+  {
+    "id": 25,
+    "text": "이 코드에서 무한 루프 도는 이유가 뭐야?",
+    "intent": "DEBUGGING",
+    "source": "DEBUGGING.json"
+  },
+  {
+    "id": 26,
+    "text": "TypeError 발생하는데 어떻게 수정해야 해?",
+    "intent": "DEBUGGING",
+    "source": "DEBUGGING.json"
+  },
+  {
+    "id": 27,
+    "text": "이 SQL 쿼리가 에러 나는 이유 알려줘",
+    "intent": "DEBUGGING",
+    "source": "DEBUGGING.json"
+  },
+  {
+    "id": 28,
+    "text": "이 코드 실행하면 segmentation fault 나는데 왜 그래?",
+    "intent": "DEBUGGING",
+    "source": "DEBUGGING.json"
+  },
+  {
+    "id": 29,
+    "text": "API 호출이 실패하는데 원인이 뭐야?",
+    "intent": "DEBUGGING",
+    "source": "DEBUGGING.json"
+  },
+  {
+    "id": 30,
+    "text": "이 테스트 케이스가 통과하지 않는 이유 알려줘",
+    "intent": "DEBUGGING",
+    "source": "DEBUGGING.json"
+  },
+  {
+    "id": 31,
+    "text": "Python 코드에서 딕셔너리를 사용하고 있는데,\n특정 키를 조회할 때마다 KeyError가 발생해.\ndata = {\"a\": 1, \"b\": 2}\nprint(data[\"c\"])\n이 코드에서 왜 에러가 발생하는지 설명해주고,\n안전하게 값을 조회할 수 있도록 수정 방법도 알려줘.",
+    "intent": "DEBUGGING",
+    "source": "DEBUGGING.json"
+  },
+  {
+    "id": 32,
+    "text": "Java에서 리스트를 순회하면서 요소를 제거하려고 하는데,\n실행하면 ConcurrentModificationException이 발생해.\nList<Integer> list = new ArrayList<>(Arrays.asList(1,2,3,4));\nfor(Integer i : list){\nif(i % 2 == 0){\nlist.remove(i);\n}\n}\n왜 이런 에러가 발생하는지 설명하고,\n정상적으로 동작하도록 수정해줘.",
+    "intent": "DEBUGGING",
+    "source": "DEBUGGING.json"
+  },
+  {
+    "id": 33,
+    "text": "Node.js에서 비동기 API를 호출하는 코드인데,\n응답이 항상 undefined로 나오고 있어.\nasync function getData() {\nfetch(\"https://api.example.com/data\")\n.then(res => res.json())\n.then(data => {\nreturn data;\n});\n}\nconsole.log(getData());\n이 코드에서 왜 원하는 값이 출력되지 않는지 설명해주고,\n정상적으로 데이터를 반환하도록 수정해줘.",
+    "intent": "DEBUGGING",
+    "source": "DEBUGGING.json"
+  },
+  {
+    "id": 34,
+    "text": "Python에서 재귀 함수로 팩토리얼을 구현했는데,\n입력값이 조금만 커져도 RecursionError가 발생해.\ndef fact(n):\nreturn n * fact(n-1)\nprint(fact(5))\n이 코드에서 어떤 문제가 있는지 설명하고,\n정상적으로 동작하도록 수정해줘.",
+    "intent": "DEBUGGING",
+    "source": "DEBUGGING.json"
+  },
+  {
+    "id": 35,
+    "text": "Spring Boot 애플리케이션에서 API를 호출하면 500 에러가 발생해.\n로그를 보면 NullPointerException이 발생했다고 나오는데,\n어느 부분에서 문제가 생길 수 있는지 추정하고 해결 방법을 제시해줘.",
+    "intent": "DEBUGGING",
+    "source": "DEBUGGING.json"
+  },
+  {
+    "id": 36,
+    "text": "이 코드가 전반적으로 구조도 좀 별로고 성능도 안 좋은 것 같은데,\n특히 실행하면 가끔 IndexError가 발생해.\n일단 에러가 나는 원인부터 찾아서 수정해줄 수 있어?",
+    "intent": "DEBUGGING",
+    "source": "DEBUGGING.json"
+  },
+  {
+    "id": 37,
+    "text": "코드가 너무 복잡해서 리팩토링도 하고 싶은데,\n현재 특정 입력에서 잘못된 결과가 나오고 있어.\n왜 그런지 원인 분석부터 해줘.",
+    "intent": "DEBUGGING",
+    "source": "DEBUGGING.json"
+  },
+  {
+    "id": 38,
+    "text": "성능 개선도 필요하긴 한데,\n지금 이 함수가 특정 케이스에서 무한 루프에 빠지는 문제가 있어.\n왜 그런지 먼저 확인해줄래?",
+    "intent": "DEBUGGING",
+    "source": "DEBUGGING.json"
+  },
+  {
+    "id": 39,
+    "text": "이 코드가 정상적으로 동작해야 하는데 테스트 케이스 몇 개가 계속 실패해.\n코드 스타일은 나중에 고쳐도 되니까,\n일단 테스트가 실패하는 이유를 찾아줘.",
+    "intent": "DEBUGGING",
+    "source": "DEBUGGING.json"
+  },
+  {
+    "id": 40,
+    "text": "전체적으로 코드가 깔끔하지는 않은데 일단 실행부터 제대로 돼야 할 것 같아.\n지금 실행하면 TypeError가 발생하는데,\n어디가 문제인지 짚어주고 수정해줘.",
+    "intent": "DEBUGGING",
+    "source": "DEBUGGING.json"
+  },
+  {
+    "id": 41,
+    "text": "BFS랑 DFS 차이가 뭐야?",
+    "intent": "EXPLORATION",
+    "source": "EXPLORATION.json"
+  },
+  {
+    "id": 42,
+    "text": "이진 탐색은 어떻게 동작해?",
+    "intent": "EXPLORATION",
+    "source": "EXPLORATION.json"
+  },
+  {
+    "id": 43,
+    "text": "REST API랑 GraphQL 차이 뭐야?",
+    "intent": "EXPLORATION",
+    "source": "EXPLORATION.json"
+  },
+  {
+    "id": 44,
+    "text": "스택이랑 큐의 차이 설명해줘",
+    "intent": "EXPLORATION",
+    "source": "EXPLORATION.json"
+  },
+  {
+    "id": 45,
+    "text": "시간복잡도 O(n log n)은 어떤 의미야?",
+    "intent": "EXPLORATION",
+    "source": "EXPLORATION.json"
+  },
+  {
+    "id": 46,
+    "text": "해시 테이블은 어떻게 동작해?",
+    "intent": "EXPLORATION",
+    "source": "EXPLORATION.json"
+  },
+  {
+    "id": 47,
+    "text": "멀티스레드와 멀티프로세스 차이가 뭐야?",
+    "intent": "EXPLORATION",
+    "source": "EXPLORATION.json"
+  },
+  {
+    "id": 48,
+    "text": "트랜잭션 격리 수준 종류 뭐 있어?",
+    "intent": "EXPLORATION",
+    "source": "EXPLORATION.json"
+  },
+  {
+    "id": 49,
+    "text": "JVM 구조 간단히 설명해줘",
+    "intent": "EXPLORATION",
+    "source": "EXPLORATION.json"
+  },
+  {
+    "id": 50,
+    "text": "동기와 비동기 처리 차이가 뭐야?",
+    "intent": "EXPLORATION",
+    "source": "EXPLORATION.json"
+  },
+  {
+    "id": 51,
+    "text": "BFS와 DFS는 둘 다 그래프 탐색 알고리즘인데,\n각각 어떤 상황에서 더 적합하게 사용되는지 설명해줘.\n또한 시간복잡도와 공간복잡도 관점에서도 비교해줘.",
+    "intent": "EXPLORATION",
+    "source": "EXPLORATION.json"
+  },
+  {
+    "id": 52,
+    "text": "REST API와 GraphQL은 모두 클라이언트-서버 통신 방식인데,\n각각의 장단점과 어떤 상황에서 하나를 선택하는 것이 더 적절한지 설명해줘.\n실무에서의 사용 사례도 함께 알려줘.",
+    "intent": "EXPLORATION",
+    "source": "EXPLORATION.json"
+  },
+  {
+    "id": 53,
+    "text": "멀티스레드와 비동기 프로그래밍은 모두 성능 향상을 위해 사용되는데,\n두 개념이 어떻게 다른지 설명하고 각각의 장단점과 사용 시 주의사항을 알려줘.",
+    "intent": "EXPLORATION",
+    "source": "EXPLORATION.json"
+  },
+  {
+    "id": 54,
+    "text": "데이터베이스에서 인덱스를 사용하는 이유가 무엇인지 설명해줘.\n또한 인덱스를 과도하게 사용할 경우 발생할 수 있는 문제점도 함께 설명해줘.",
+    "intent": "EXPLORATION",
+    "source": "EXPLORATION.json"
+  },
+  {
+    "id": 55,
+    "text": "JVM의 메모리 구조에 대해 설명해줘.\nHeap, Stack, Method Area가 각각 어떤 역할을 하는지와\n가비지 컬렉션이 어떻게 동작하는지도 포함해서 설명해줘.",
+    "intent": "EXPLORATION",
+    "source": "EXPLORATION.json"
+  },
+  {
+    "id": 56,
+    "text": "이진 탐색이 어떻게 동작하는지 잘 모르겠는데,\n간단한 예시를 들어서 설명해줄 수 있어?",
+    "intent": "EXPLORATION",
+    "source": "EXPLORATION.json"
+  },
+  {
+    "id": 57,
+    "text": "DFS로 그래프를 탐색한다고 하는데,\n실제로 어떤 순서로 노드를 방문하는지 단계별로 설명해줘.",
+    "intent": "EXPLORATION",
+    "source": "EXPLORATION.json"
+  },
+  {
+    "id": 58,
+    "text": "Spring Boot에서 Controller, Service, Repository를 나누는 이유가 뭐야?\n각 계층이 어떤 역할을 하는지 예를 들어서 설명해줘.",
+    "intent": "EXPLORATION",
+    "source": "EXPLORATION.json"
+  },
+  {
+    "id": 59,
+    "text": "비동기 처리를 하면 성능이 좋아진다고 하는데,\n실제로 어떤 상황에서 효과가 있는지 사례를 들어 설명해줄래?",
+    "intent": "EXPLORATION",
+    "source": "EXPLORATION.json"
+  },
+  {
+    "id": 60,
+    "text": "퀵소트가 빠르다고 하는데,\n어떤 원리로 동작하는지 간단한 흐름 중심으로 설명해줘.",
+    "intent": "EXPLORATION",
+    "source": "EXPLORATION.json"
+  },
+  {
+    "id": 61,
+    "text": "응 좋아",
+    "intent": "FOLLOW_UP",
+    "source": "FOLLOW_UP.json"
+  },
+  {
+    "id": 62,
+    "text": "그렇게 해줘",
+    "intent": "FOLLOW_UP",
+    "source": "FOLLOW_UP.json"
+  },
+  {
+    "id": 63,
+    "text": "ㅇㅇ",
+    "intent": "FOLLOW_UP",
+    "source": "FOLLOW_UP.json"
+  },
+  {
+    "id": 64,
+    "text": "계속 진행해줘",
+    "intent": "FOLLOW_UP",
+    "source": "FOLLOW_UP.json"
+  },
+  {
+    "id": 65,
+    "text": "다음 단계로 넘어가자",
+    "intent": "FOLLOW_UP",
+    "source": "FOLLOW_UP.json"
+  },
+  {
+    "id": 66,
+    "text": "해봐",
+    "intent": "FOLLOW_UP",
+    "source": "FOLLOW_UP.json"
+  },
+  {
+    "id": 67,
+    "text": "그 방법 괜찮네 진행해봐",
+    "intent": "FOLLOW_UP",
+    "source": "FOLLOW_UP.json"
+  },
+  {
+    "id": 68,
+    "text": "이해했어 그렇게 해봐",
+    "intent": "FOLLOW_UP",
+    "source": "FOLLOW_UP.json"
+  },
+  {
+    "id": 69,
+    "text": "오케이 그렇게 할게",
+    "intent": "FOLLOW_UP",
+    "source": "FOLLOW_UP.json"
+  },
+  {
+    "id": 70,
+    "text": "설명 잘 들었어",
+    "intent": "FOLLOW_UP",
+    "source": "FOLLOW_UP.json"
+  },
+  {
+    "id": 71,
+    "text": "그래 그럼 말해준 방식대로 먼저 적용해보고 진행해볼게.",
+    "intent": "FOLLOW_UP",
+    "source": "FOLLOW_UP.json"
+  },
+  {
+    "id": 72,
+    "text": "알겠어 일단 그 방향으로 구현해보고 결과 확인해볼게.",
+    "intent": "FOLLOW_UP",
+    "source": "FOLLOW_UP.json"
+  },
+  {
+    "id": 73,
+    "text": "오케이 지금까지 이해한 내용 기준으로 한번 정리해서 진행해볼게.",
+    "intent": "FOLLOW_UP",
+    "source": "FOLLOW_UP.json"
+  },
+  {
+    "id": 74,
+    "text": "그럼 일단 여기까지 반영해서 코드에 적용해보고 테스트해볼게.",
+    "intent": "FOLLOW_UP",
+    "source": "FOLLOW_UP.json"
+  },
+  {
+    "id": 75,
+    "text": "응 지금 설명해준 흐름대로 작업 진행해볼게.",
+    "intent": "FOLLOW_UP",
+    "source": "FOLLOW_UP.json"
+  },
+  {
+    "id": 76,
+    "text": "그래 그럼 그 방식으로 한번 진행해보고 다음 단계로 넘어가볼게.",
+    "intent": "FOLLOW_UP",
+    "source": "FOLLOW_UP.json"
+  },
+  {
+    "id": 77,
+    "text": "알겠어 일단 이렇게 정리해서 적용해보고 전체 흐름 한번 맞춰볼게.",
+    "intent": "FOLLOW_UP",
+    "source": "FOLLOW_UP.json"
+  },
+  {
+    "id": 78,
+    "text": "오케이 지금까지 내용 반영해서 구현해보고 문제 없는지 확인해볼게.",
+    "intent": "FOLLOW_UP",
+    "source": "FOLLOW_UP.json"
+  },
+  {
+    "id": 79,
+    "text": "그럼 일단 여기까지 반영해서 테스트 진행해보고 결과 확인해볼게.",
+    "intent": "FOLLOW_UP",
+    "source": "FOLLOW_UP.json"
+  },
+  {
+    "id": 80,
+    "text": "응 그 방향대로 작업 진행해보고 전체 구조 다시 점검해볼게.",
+    "intent": "FOLLOW_UP",
+    "source": "FOLLOW_UP.json"
+  },
+  {
+    "id": 81,
+    "text": "그래 그럼 말해준 방식대로 그대로 진행해봐.",
+    "intent": "FOLLOW_UP",
+    "source": "FOLLOW_UP.json"
+  },
+  {
+    "id": 82,
+    "text": "알겠어 그 구조로 일단 적용해보고 계속 이어가.",
+    "intent": "FOLLOW_UP",
+    "source": "FOLLOW_UP.json"
+  },
+  {
+    "id": 83,
+    "text": "오케이 지금 설명해준 흐름 기준으로 그대로 진행해.",
+    "intent": "FOLLOW_UP",
+    "source": "FOLLOW_UP.json"
+  },
+  {
+    "id": 84,
+    "text": "그럼 여기까지 정리된 방향으로 작업 계속 진행해봐.",
+    "intent": "FOLLOW_UP",
+    "source": "FOLLOW_UP.json"
+  },
+  {
+    "id": 85,
+    "text": "응 그 방식 유지하면서 다음 단계까지 이어서 해봐.",
+    "intent": "FOLLOW_UP",
+    "source": "FOLLOW_UP.json"
+  },
+  {
+    "id": 86,
+    "text": "그래 그럼 아까 말한 방식 그대로 적용해서 진행해봐.",
+    "intent": "FOLLOW_UP",
+    "source": "FOLLOW_UP.json"
+  },
+  {
+    "id": 87,
+    "text": "오케이 그 흐름 유지하면서 다음 단계까지 이어서 작업해봐.",
+    "intent": "FOLLOW_UP",
+    "source": "FOLLOW_UP.json"
+  },
+  {
+    "id": 88,
+    "text": "그럼 지금 구조 기반으로 그대로 구현 계속 진행해.",
+    "intent": "FOLLOW_UP",
+    "source": "FOLLOW_UP.json"
+  },
+  {
+    "id": 89,
+    "text": "알겠어 그 방향으로 가면서 전체 흐름 유지해봐.",
+    "intent": "FOLLOW_UP",
+    "source": "FOLLOW_UP.json"
+  },
+  {
+    "id": 90,
+    "text": "응 아까 정리해준 방식 그대로 이어서 처리해봐.",
+    "intent": "FOLLOW_UP",
+    "source": "FOLLOW_UP.json"
+  },
+  {
+    "id": 91,
+    "text": "그럼 그 방식으로 구현해줘",
+    "intent": "CREATION",
+    "source": "HARD_SET.json"
+  },
+  {
+    "id": 92,
+    "text": "그럼 아까 코드 좀 더 최적화해줘",
+    "intent": "REFINEMENT",
+    "source": "HARD_SET.json"
+  },
+  {
+    "id": 93,
+    "text": "이거 왜 이렇게 동작하는지 설명해줘",
+    "intent": "EXPLORATION",
+    "source": "HARD_SET.json"
+  },
+  {
+    "id": 94,
+    "text": "이거 실행하면 에러 나는데 이유 뭐야?",
+    "intent": "DEBUGGING",
+    "source": "HARD_SET.json"
+  },
+  {
+    "id": 95,
+    "text": "그럼 말해준 방식대로 계속 진행해봐",
+    "intent": "FOLLOW_UP",
+    "source": "HARD_SET.json"
+  },
+  {
+    "id": 96,
+    "text": "이 코드 시간복잡도 설명해줘",
+    "intent": "EXPLORATION",
+    "source": "HARD_SET.json"
+  },
+  {
+    "id": 97,
+    "text": "이 함수가 느린 것 같은데 개선해줘",
+    "intent": "REFINEMENT",
+    "source": "HARD_SET.json"
+  },
+  {
+    "id": 98,
+    "text": "이거 왜 무한 루프 도는지 봐줘",
+    "intent": "DEBUGGING",
+    "source": "HARD_SET.json"
+  },
+  {
+    "id": 99,
+    "text": "그럼 다음 단계는 뭐야?",
+    "intent": "EXPLORATION",
+    "source": "HARD_SET.json"
+  },
+  {
+    "id": 100,
+    "text": "앞으로는 에러 처리 꼭 포함해줘",
+    "intent": "SETTING",
+    "source": "HARD_SET.json"
+  },
+  {
+    "id": 101,
+    "text": "방금 코드에 예외 처리 추가해줘",
+    "intent": "REFINEMENT",
+    "source": "REFINEMENT.json"
+  },
+  {
+    "id": 102,
+    "text": "이 함수 시간복잡도 더 줄여줘",
+    "intent": "REFINEMENT",
+    "source": "REFINEMENT.json"
+  },
+  {
+    "id": 103,
+    "text": "리스트 대신 set을 사용하도록 수정해줘",
+    "intent": "REFINEMENT",
+    "source": "REFINEMENT.json"
+  },
+  {
+    "id": 104,
+    "text": "재귀 방식 말고 반복문으로 바꿔줘",
+    "intent": "REFINEMENT",
+    "source": "REFINEMENT.json"
+  },
+  {
+    "id": 105,
+    "text": "변수명을 더 의미 있게 수정해줘",
+    "intent": "REFINEMENT",
+    "source": "REFINEMENT.json"
+  },
+  {
+    "id": 106,
+    "text": "이 코드에 로그 출력 추가해줘",
+    "intent": "REFINEMENT",
+    "source": "REFINEMENT.json"
+  },
+  {
+    "id": 107,
+    "text": "null 체크 로직 추가해줘",
+    "intent": "REFINEMENT",
+    "source": "REFINEMENT.json"
+  },
+  {
+    "id": 108,
+    "text": "하드코딩된 값 상수로 분리해줘",
+    "intent": "REFINEMENT",
+    "source": "REFINEMENT.json"
+  },
+  {
+    "id": 109,
+    "text": "함수 하나로 합쳐져 있는 거 분리해줘",
+    "intent": "REFINEMENT",
+    "source": "REFINEMENT.json"
+  },
+  {
+    "id": 110,
+    "text": "동기 코드 비동기로 바꿔줘\nREFINEMENT (장문형 5개)",
+    "intent": "REFINEMENT",
+    "source": "REFINEMENT.json"
+  },
+  {
+    "id": 111,
+    "text": "현재 Python으로 작성된 데이터 처리 코드가 있는데,\n모든 로직이 하나의 함수에 몰려 있어서 가독성이 떨어져.\n각 기능을 역할별로 분리하고, 함수 단위로 리팩토링해줘.\n또한 각 함수에 간단한 주석도 추가해줘.",
+    "intent": "REFINEMENT",
+    "source": "REFINEMENT.json"
+  },
+  {
+    "id": 112,
+    "text": "Spring Boot로 만든 기존 REST API 코드가 있는데,\n현재는 서비스 로직과 컨트롤러 로직이 섞여 있어.\n레이어드 아키텍처에 맞게 Controller, Service, Repository로 분리해주고\n의존성 주입 방식도 적절하게 적용해줘.",
+    "intent": "REFINEMENT",
+    "source": "REFINEMENT.json"
+  },
+  {
+    "id": 113,
+    "text": "JavaScript로 작성된 비동기 코드가 콜백 지옥 형태로 되어 있어.\n이 코드를 async/await 기반으로 리팩토링하고,\n에러 처리도 try-catch로 일관되게 정리해줘.",
+    "intent": "REFINEMENT",
+    "source": "REFINEMENT.json"
+  },
+  {
+    "id": 114,
+    "text": "현재 Java로 작성된 코드에서 리스트를 순회하면서 중복 제거를 하고 있는데,\n성능이 좋지 않은 것 같아.\nStream API를 활용해서 더 효율적으로 동작하도록 개선해줘.",
+    "intent": "REFINEMENT",
+    "source": "REFINEMENT.json"
+  },
+  {
+    "id": 115,
+    "text": "Kotlin Android 코드에서 Activity에 모든 로직이 들어가 있어.\nMVVM 패턴을 적용해서 ViewModel과 Repository로 분리하고,\nLiveData를 활용해서 UI 상태를 관리하도록 구조를 개선해줘.\nREFINEMENT (복합형 5개)",
+    "intent": "REFINEMENT",
+    "source": "REFINEMENT.json"
+  },
+  {
+    "id": 116,
+    "text": "이 코드가 동작은 하긴 하는데 성능이 너무 느린 것 같아.\n시간복잡도를 줄이는 방향으로 개선해줄 수 있어?",
+    "intent": "REFINEMENT",
+    "source": "REFINEMENT.json"
+  },
+  {
+    "id": 117,
+    "text": "지금 함수가 가끔 이상한 값을 반환하긴 하는데,\n일단 전체 구조를 더 안정적으로 리팩토링해줘.",
+    "intent": "REFINEMENT",
+    "source": "REFINEMENT.json"
+  },
+  {
+    "id": 118,
+    "text": "이 코드가 너무 복잡해서 이해하기 어려운데,\n기능은 유지하면서 더 읽기 쉽게 정리해줘.",
+    "intent": "REFINEMENT",
+    "source": "REFINEMENT.json"
+  },
+  {
+    "id": 119,
+    "text": "현재 구현은 잘 돌아가는데 예외 상황 처리가 부족한 것 같아.\n엣지 케이스까지 커버하도록 코드 보완해줘.",
+    "intent": "REFINEMENT",
+    "source": "REFINEMENT.json"
+  },
+  {
+    "id": 120,
+    "text": "코드는 문제없이 실행되는데 유지보수가 어려울 것 같아.\n클린 코드 원칙에 맞게 구조를 개선해줄래?",
+    "intent": "REFINEMENT",
+    "source": "REFINEMENT.json"
+  },
+  {
+    "id": 121,
+    "text": "앞으로 코드는 Python으로만 작성해줘",
+    "intent": "SETTING",
+    "source": "SETTING.json"
+  },
+  {
+    "id": 122,
+    "text": "모든 코드에 타입 힌트 포함해줘",
+    "intent": "SETTING",
+    "source": "SETTING.json"
+  },
+  {
+    "id": 123,
+    "text": "답변은 간결하게 핵심만 설명해줘",
+    "intent": "SETTING",
+    "source": "SETTING.json"
+  },
+  {
+    "id": 124,
+    "text": "코드 작성할 때 주석을 반드시 추가해줘",
+    "intent": "SETTING",
+    "source": "SETTING.json"
+  },
+  {
+    "id": 125,
+    "text": "함수는 단일 책임 원칙을 지키도록 작성해줘",
+    "intent": "SETTING",
+    "source": "SETTING.json"
+  },
+  {
+    "id": 126,
+    "text": "에러 처리 로직을 항상 포함해서 작성해줘",
+    "intent": "SETTING",
+    "source": "SETTING.json"
+  },
+  {
+    "id": 127,
+    "text": "REST API는 반드시 RESTful 규칙에 맞게 설계해줘",
+    "intent": "SETTING",
+    "source": "SETTING.json"
+  },
+  {
+    "id": 128,
+    "text": "변수명은 항상 의미 있는 영어로 작성해줘",
+    "intent": "SETTING",
+    "source": "SETTING.json"
+  },
+  {
+    "id": 129,
+    "text": "테스트 코드도 함께 작성해줘",
+    "intent": "SETTING",
+    "source": "SETTING.json"
+  },
+  {
+    "id": 130,
+    "text": "설명은 한국어로 해주고 코드는 영어로 작성해줘",
+    "intent": "SETTING",
+    "source": "SETTING.json"
+  },
+  {
+    "id": 131,
+    "text": "앞으로 너는 시니어 백엔드 개발자 역할로 답변해줘.\n모든 답변은 실무에서 바로 사용할 수 있는 수준으로 작성하고,\n가능하면 성능과 확장성을 고려한 방식으로 설명해줘.",
+    "intent": "SETTING",
+    "source": "SETTING.json"
+  },
+  {
+    "id": 132,
+    "text": "이후부터는 Python 코드만 사용해서 답변해줘.\n모든 함수에는 타입 힌트를 포함하고, 예외 처리도 반드시 추가해줘.\n또한 코드 아래에는 간단한 사용 예시도 함께 작성해줘.",
+    "intent": "SETTING",
+    "source": "SETTING.json"
+  },
+  {
+    "id": 133,
+    "text": "앞으로 코드를 작성할 때는 클린 코드 원칙을 최대한 지켜줘.\n변수명은 의미 있게 작성하고, 함수는 짧고 명확하게 유지해줘.\n필요하다면 리팩토링된 구조도 함께 제안해줘.",
+    "intent": "SETTING",
+    "source": "SETTING.json"
+  },
+  {
+    "id": 134,
+    "text": "지금부터는 모든 답변을 단계별로 설명해줘.\n먼저 개념을 간단히 설명한 뒤, 코드 예시를 제공하고,\n마지막에는 주의사항이나 개선 포인트를 정리해줘.",
+    "intent": "SETTING",
+    "source": "SETTING.json"
+  },
+  {
+    "id": 135,
+    "text": "앞으로 REST API 관련 질문에 대해서는\n항상 Controller, Service, Repository 구조로 나눠서 설명해줘.\n또한 HTTP 상태 코드와 예외 처리 방식도 함께 포함해줘.\n앞으로 함수 구현할 때는 단순히 동작만 하는 코드 말고,\n시간복잡도까지 같이 분석해서 작성해줘.\n다음부터 알고리즘 문제 풀 때는\n가능하면 파이썬으로 먼저 풀고, 그 다음에 Java 코드도 같이 보여줘.\n코드 작성할 때 그냥 결과만 주지 말고,\n중간에 왜 그렇게 설계했는지도 같이 설명해줘.\n앞으로 내가 코드 요청하면\n테스트 케이스도 최소 2개 이상 같이 포함해서 작성해줘.\n지금처럼 말고, 앞으로는\n비동기 코드 작성할 때 항상 에러 핸들링까지 포함해서 작성해줘.",
+    "intent": "SETTING",
+    "source": "SETTING.json"
+  }
+]

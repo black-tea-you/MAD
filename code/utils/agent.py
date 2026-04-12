@@ -4,7 +4,27 @@ import time
 import random
 from openai import OpenAI, RateLimitError, APIError, APIConnectionError
 from .openai_utils import OutOfQuotaException, AccessTerminatedException
-from .openai_utils import num_tokens_from_string, model2max_context
+from .openai_utils import num_tokens_from_string, get_max_context_tokens
+
+
+def _colab_ollama_num_ctx() -> int | None:
+    """
+    Ollama OpenAI 호환 /v1/chat/completions 에 options.num_ctx 를 넘길 때 사용.
+    LLM_PROVIDER=colab 일 때만 적용. 미설정이면 None (Ollama 기본값).
+    """
+    if os.getenv("LLM_PROVIDER", "openai").lower() != "colab":
+        return None
+    for key in ("COLAB_OLLAMA_NUM_CTX", "OLLAMA_NUM_CTX"):
+        raw = (os.getenv(key) or "").strip()
+        if not raw:
+            continue
+        try:
+            n = int(raw)
+        except ValueError:
+            continue
+        if n >= 512:
+            return n
+    return None
 
 
 def _build_client(api_key: str = None) -> OpenAI:
@@ -66,17 +86,26 @@ class Agent:
         """
         time.sleep(self.sleep_time)
 
-        # max_tokens 안전 처리 (Gemini는 매우 크게 나올 수 있어 상한 설정)
-        safe_max_tokens = min(max_tokens, 4096) if max_tokens > 0 else 1024
+        # 출력 상한 (긴 토론/평가 응답이 중간에 끊기지 않도록 여유)
+        cap = int(os.getenv("AGENT_MAX_OUTPUT_TOKENS", "16384"))
+        if max_tokens > 0:
+            safe_max_tokens = min(max_tokens, cap)
+        else:
+            safe_max_tokens = min(2048, cap)
 
         client = _build_client(api_key)
-        response = client.chat.completions.create(
-            model=self.model_name,
-            messages=messages,
-            temperature=temperature,
-            max_tokens=safe_max_tokens,
-        )
-        return response.choices[0].message.content
+        create_kwargs: dict = {
+            "model": self.model_name,
+            "messages": messages,
+            "temperature": temperature,
+            "max_tokens": safe_max_tokens,
+        }
+        nctx = _colab_ollama_num_ctx()
+        if nctx is not None:
+            create_kwargs["extra_body"] = {"options": {"num_ctx": nctx}}
+        response = client.chat.completions.create(**create_kwargs)
+        content = response.choices[0].message.content
+        return content if content is not None else ""
 
     def set_meta_prompt(self, meta_prompt: str):
         """Set the meta_prompt"""
@@ -97,9 +126,16 @@ class Agent:
             num_tokens_from_string(m["content"], self.model_name)
             for m in self.memory_lst
         ])
-        # model2max_context에 없는 모델은 기본값 8000 사용
-        max_ctx = model2max_context.get(self.model_name, 8000)
-        max_token = max_ctx - num_context_token
+        max_ctx = get_max_context_tokens(self.model_name)
+        nctx = _colab_ollama_num_ctx()
+        if nctx is not None:
+            max_ctx = nctx
+        remaining = max_ctx - num_context_token
+        cap_out = int(os.getenv("AGENT_MAX_OUTPUT_TOKENS", "16384"))
+        if remaining <= 0:
+            max_token = int(os.getenv("AGENT_MIN_OUTPUT_TOKENS", "1024"))
+        else:
+            max_token = min(remaining, cap_out)
         return self.query(
             self.memory_lst,
             max_token,

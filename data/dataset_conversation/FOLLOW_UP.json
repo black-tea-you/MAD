@@ -1,0 +1,122 @@
+[
+  {
+    "text": "응 좋아",
+    "intent": "FOLLOW_UP"
+  },
+  {
+    "text": "그렇게 해줘",
+    "intent": "FOLLOW_UP"
+  },
+  {
+    "text": "ㅇㅇ",
+    "intent": "FOLLOW_UP"
+  },
+  {
+    "text": "계속 진행해줘",
+    "intent": "FOLLOW_UP"
+  },
+  {
+    "text": "다음 단계로 넘어가자",
+    "intent": "FOLLOW_UP"
+  },
+  {
+    "text": "해봐",
+    "intent": "FOLLOW_UP"
+  },
+  {
+    "text": "그 방법 괜찮네 진행해봐",
+    "intent": "FOLLOW_UP"
+  },
+  {
+    "text": "이해했어 그렇게 해봐",
+    "intent": "FOLLOW_UP"
+  },
+  {
+    "text": "오케이 그렇게 할게",
+    "intent": "FOLLOW_UP"
+  },
+  {
+    "text": "설명 잘 들었어",
+    "intent": "FOLLOW_UP"
+  },
+  {
+    "text": "그래 그럼 말해준 방식대로 먼저 적용해보고 진행해볼게.",
+    "intent": "FOLLOW_UP"
+  },
+  {
+    "text": "알겠어 일단 그 방향으로 구현해보고 결과 확인해볼게.",
+    "intent": "FOLLOW_UP"
+  },
+  {
+    "text": "오케이 지금까지 이해한 내용 기준으로 한번 정리해서 진행해볼게.",
+    "intent": "FOLLOW_UP"
+  },
+  {
+    "text": "그럼 일단 여기까지 반영해서 코드에 적용해보고 테스트해볼게.",
+    "intent": "FOLLOW_UP"
+  },
+  {
+    "text": "응 지금 설명해준 흐름대로 작업 진행해볼게.",
+    "intent": "FOLLOW_UP"
+  },
+  {
+    "text": "그래 그럼 그 방식으로 한번 진행해보고 다음 단계로 넘어가볼게.",
+    "intent": "FOLLOW_UP"
+  },
+  {
+    "text": "알겠어 일단 이렇게 정리해서 적용해보고 전체 흐름 한번 맞춰볼게.",
+    "intent": "FOLLOW_UP"
+  },
+  {
+    "text": "오케이 지금까지 내용 반영해서 구현해보고 문제 없는지 확인해볼게.",
+    "intent": "FOLLOW_UP"
+  },
+  {
+    "text": "그럼 일단 여기까지 반영해서 테스트 진행해보고 결과 확인해볼게.",
+    "intent": "FOLLOW_UP"
+  },
+  {
+    "text": "응 그 방향대로 작업 진행해보고 전체 구조 다시 점검해볼게.",
+    "intent": "FOLLOW_UP"
+  },
+  {
+    "text": "그래 그럼 말해준 방식대로 그대로 진행해봐.",
+    "intent": "FOLLOW_UP"
+  },
+  {
+    "text": "알겠어 그 구조로 일단 적용해보고 계속 이어가.",
+    "intent": "FOLLOW_UP"
+  },
+  {
+    "text": "오케이 지금 설명해준 흐름 기준으로 그대로 진행해.",
+    "intent": "FOLLOW_UP"
+  },
+  {
+    "text": "그럼 여기까지 정리된 방향으로 작업 계속 진행해봐.",
+    "intent": "FOLLOW_UP"
+  },
+  {
+    "text": "응 그 방식 유지하면서 다음 단계까지 이어서 해봐.",
+    "intent": "FOLLOW_UP"
+  },
+  {
+    "text": "그래 그럼 아까 말한 방식 그대로 적용해서 진행해봐.",
+    "intent": "FOLLOW_UP"
+  },
+  {
+    "text": "오케이 그 흐름 유지하면서 다음 단계까지 이어서 작업해봐.",
+    "intent": "FOLLOW_UP"
+  },
+  {
+    "text": "그럼 지금 구조 기반으로 그대로 구현 계속 진행해.",
+    "intent": "FOLLOW_UP"
+  },
+  {
+    "text": "알겠어 그 방향으로 가면서 전체 흐름 유지해봐.",
+    "intent": "FOLLOW_UP"
+  },
+  {
+    "text": "응 아까 정리해준 방식 그대로 이어서 처리해봐.",
+    "intent": "FOLLOW_UP"
+  }
+]

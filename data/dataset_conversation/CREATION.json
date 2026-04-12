@@ -1,0 +1,82 @@
+[
+  {
+    "text": "Python으로 퀵소트 함수 구현해줘",
+    "intent": "CREATION"
+  },
+  {
+    "text": "Java로 싱글톤 패턴 코드 작성해줘",
+    "intent": "CREATION"
+  },
+  {
+    "text": "Kotlin으로 간단한 REST API 클라이언트 만들어줘",
+    "intent": "CREATION"
+  },
+  {
+    "text": "C++로 이진 트리 삽입 함수 구현해줘",
+    "intent": "CREATION"
+  },
+  {
+    "text": "JavaScript로 throttle 함수 만들어줘",
+    "intent": "CREATION"
+  },
+  {
+    "text": "Python으로 JSON 파일 읽고 파싱하는 코드 작성해줘",
+    "intent": "CREATION"
+  },
+  {
+    "text": "Go로 간단한 TCP 서버 코드 짜줘",
+    "intent": "CREATION"
+  },
+  {
+    "text": "Rust로 벡터 합 계산하는 함수 만들어줘",
+    "intent": "CREATION"
+  },
+  {
+    "text": "Spring Boot로 간단한 GET API 만들어줘",
+    "intent": "CREATION"
+  },
+  {
+    "text": "Python으로 팩토리얼 함수 재귀로 구현해줘",
+    "intent": "CREATION"
+  },
+  {
+    "text": "Python으로 간단한 URL 크롤러를 만들어줘.\n입력으로 시작 URL을 주면 해당 페이지에서 모든 링크를 수집하고, 중복 URL은 제거해야 해.\n또한 최대 2 depth까지만 탐색하도록 제한하고, 요청 실패 시 재시도 로직도 포함해줘.",
+    "intent": "CREATION"
+  },
+  {
+    "text": "Spring Boot를 사용해서 간단한 회원 관리 REST API를 만들어줘.\n회원은 id, name, email 필드를 가지고 있어야 하고, CRUD 기능이 모두 필요해.\n추가로 이메일 형식 검증과 중복 이메일 방지 로직도 포함해줘.",
+    "intent": "CREATION"
+  },
+  {
+    "text": "JavaScript(Node.js)로 파일 업로드 서버를 구현해줘.\n사용자가 이미지를 업로드하면 서버에 저장하고, 파일 크기는 5MB 이하로 제한해야 해.\n또한 업로드된 파일의 확장자가 jpg, png인지 검증하고, 잘못된 경우 에러를 반환하도록 해줘.",
+    "intent": "CREATION"
+  },
+  {
+    "text": "Python으로 BFS를 사용해서 최단 경로를 찾는 프로그램을 작성해줘.\n그래프는 인접 리스트로 주어지고, 시작 노드와 목표 노드가 입력으로 들어와.\n경로가 존재하지 않을 경우 예외 처리를 포함하고, 최단 경로를 리스트 형태로 반환하도록 해줘.",
+    "intent": "CREATION"
+  },
+  {
+    "text": "Kotlin으로 간단한 Android 로그인 화면을 구현해줘.\n이메일과 비밀번호 입력 필드를 포함하고, 로그인 버튼 클릭 시 입력값이 비어있는지 검증해야 해.\n또한 ViewModel을 사용해서 상태를 관리하고, 성공/실패 결과를 UI에 반영하도록 구성해줘.\nCREATION - 복합형 5개\n(다른 의도 요소가 섞였지만 “실제 라벨은 CREATION”)",
+    "intent": "CREATION"
+  },
+  {
+    "text": "이진 탐색이 어떻게 동작하는지는 대충 아는데,\nPython으로 실제 사용할 수 있는 함수 형태로 구현해줘.",
+    "intent": "CREATION"
+  },
+  {
+    "text": "예전에 비슷한 코드 본 적은 있는데 기억이 잘 안 나서 그런데,\nJava로 LRU 캐시를 새로 구현해줄 수 있어?",
+    "intent": "CREATION"
+  },
+  {
+    "text": "DFS랑 BFS 차이는 알겠는데,\n그래프에서 DFS로 탐색하는 코드 하나만 간단하게 짜줘.",
+    "intent": "CREATION"
+  },
+  {
+    "text": "내가 전에 짠 코드가 있긴 한데 지금은 없어서,\nPython으로 중복 제거하는 함수 다시 하나 만들어줘.",
+    "intent": "CREATION"
+  },
+  {
+    "text": "성능 좋은 정렬 알고리즘 쓰는 게 좋다고 들었는데,\nC++로 퀵소트 직접 구현한 코드 보여줄 수 있어?",
+    "intent": "CREATION"
+  }
+]

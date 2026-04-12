@@ -3,6 +3,14 @@
 > 작성일: 2026-04-09
 > 관련 작업: 한국어 코딩 데이터셋 라벨링 및 MAD 평가 파이프라인 도입
 
+**변경 기록 (2026-04-10):**
+- Turn_eval `tier_gold` / `rubric_breakdown_gold` / MAD·CAMEL 티어 논의:  
+  `.maestro/reports/2026-04-10/turn_eval_tier_rubric_gold_mad_camel.md`
+- Optimized 출력 경로(`Optimized/YYYY-MM-DD/te_*`):  
+  `.maestro/reports/2026-04-10/optimized_output_layout_te_paths.md`
+- **다음 세션 온보딩:** `.maestro/reports/2026-04-10/SESSION_HANDOFF.md`
+- mid 벤치 루브릭 골드(2~4 맞춤 보류, 실행 후 수동 비교 선호): `.maestro/reports/2026-04-12/turn_eval_mid_rubric_gold_preference.md`
+
 ## 1. 평가용 데이터셋(Ko-CodeAlpaca) 소스 스크립트 수정
 - **상태**: 보류 중 (DatasetNotFoundError 발생)
 - **할 일**: `scripts/dataset_download.py` 파일 내 다운로드 타겟 데이터셋 교체

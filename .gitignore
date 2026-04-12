@@ -19,9 +19,40 @@ data/**/output/
 data/**/MAD_Debate_Process/
 data/**/optimized_config.json
 
+# === Colab 노트북이 쓰는 임시 프롬프트 ===
+Jupyter_Colab/_colab_turn_eval_system_prompt.txt
+# Windows에서 폴더 복사 시 생기는 중복 (예: Jupyter_Colab (1))
+Jupyter_Colab (*)/
+
+# === Turn_eval·MAD 산출물 (대용량 JSON/원시응답; Drive 동기화용) ===
+# 이미 추적 중이면: git rm -r --cached Optimized/
+Optimized/
+
+# === Google Drive Desktop 등 동기화 임시 ===
+.tmp.driveupload/
+
+# === Jupyter ===
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# === 테스트·린트·타입체크 캐시 ===
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
 # === IDE ===
 .vscode/
 .idea/
+
+# === 임시 (.tmp) ===
+.tmp/
+**/.tmp/
+
+# === 런타임 로그 (Ollama serve, pip, 스크립트 등) ===
+*.log
 
 # === OS ===
 .DS_Store

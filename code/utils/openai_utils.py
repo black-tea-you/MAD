@@ -19,6 +19,15 @@ model2max_context = {
     "gemini-1.5-flash": 100000,
 }
 
+
+def get_max_context_tokens(model_name: str) -> int:
+    """Resolve context window; avoid underestimating Gemini (tiktoken is approximate)."""
+    if model_name in model2max_context:
+        return model2max_context[model_name]
+    if model_name.startswith("gemini-"):
+        return 1_000_000
+    return 131_072
+
 class OutOfQuotaException(Exception):
     "Raised when the key exceeded the current quota"
     def __init__(self, key, cause=None):

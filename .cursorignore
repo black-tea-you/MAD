@@ -1,0 +1,51 @@
+# Add directories or file patterns to ignore during indexing (e.g. foo/ or *.csv)
+# --- Build & Dependency ---
+node_modules/
+dist/
+build/
+out/
+target/
+bin/
+obj/
+
+# --- Python / ML Specific ---
+venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+
+# --- Model Weights & Data (가장 중요) ---
+# AI 모델 파일이나 대용량 데이터셋은 인덱싱에서 반드시 제외해야 합니다.
+*.pth
+*.onnx
+*.bin
+*.pt
+*.ckpt
+*.h5
+*.weights
+data/
+datasets/
+logs/
+*.log
+
+# --- Large Text/Data Files ---
+# 수천 개의 평가용 JSON이나 CSV가 있다면 에디터가 매우 느려집니다.
+*.json
+*.csv
+*.tsv
+*.xml
+
+# --- Environment & Secret ---
+.env
+.env.*
+*.pem
+*.key
+
+# --- IDE & OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

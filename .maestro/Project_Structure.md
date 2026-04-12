@@ -14,6 +14,8 @@ Multi-Agents-Debate/
 ├── .maestro/               # 🤖 AI 어시스턴트 메타-컨텍스트(기록/계획) 관리
 │   ├── Agent/              # AI 행동 규칙 정의 문서 (Agent_Rule.md 등)
 │   ├── reports/            # 작업 내역, 날짜별 변경점 (plan_changes.md 등)
+│   │   ├── 2026-04-12/turn_eval_validation_set_min_spec.md  # Turn_eval 검증 세트 최소 스펙 (docs와 동기)
+│   │   └── 2026-04-12/turn_eval_score_tier_bands.md          # 루브릭 1–5점 ↔ high/mid/low 대역 (docs와 동기)
 │   ├── CAMEL_MAD_integration_plan.md # CAMEL+MAD 통합 아키텍처 상세 기획서 (핵심!)
 │   ├── TODO_NextSteps.md   # [실행 대기중] 앞으로 해결해야 할 작업 보드
 │   └── Project_Structure.md # (현재 파일)
