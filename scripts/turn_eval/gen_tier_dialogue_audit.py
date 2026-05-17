@@ -1,6 +1,6 @@
 """Turn_eval low/mid/high: dialogue-grouped R1–R4 + gold vs predicted intent audit.
 
-Run: uv run python scripts/_gen_turn_eval_tier_dialogue_audit.py
+Run: uv run python scripts/turn_eval/gen_tier_dialogue_audit.py
 """
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 LOW = ROOT / "Optimized/N4_turn_eval_20260412_223026/turn_eval_runs.json"
 MID = ROOT / "Optimized/2026-04-12/te_231353/turn_eval_runs.json"
 HIGH = ROOT / "Optimized/2026-04-13/te_005808/turn_eval_runs.json"

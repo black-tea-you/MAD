@@ -15,6 +15,7 @@ Env:
                              meta.tier_gold (parallel to intent_gold, same `turn`): per-turn tier high|mid|low. Used with docs/TURN_EVAL_SCORE_TIER_BANDS.md to flag rubric score vs tier alignment and score distributions for MAD/CAMEL.
   TURN_EVAL_MT_SAMPLE_MODE — only with TURN_EVAL_MT_JSONL: `random` (default) = sample TURN_EVAL_SAMPLE_SIZE dialogues with seed; `sequential` = first N lines of the file in order (N = min(sample_size, len(file))). When sample_size >= dialogue count, full file is used in file order (same as random).
   TURN_EVAL_MT_MSG_MAX_CHARS — max chars per prior message when building context (default 2000)
+  TURN_EVAL_TEST_NAME       — optional run label for output dir names (e.g. qwen_intent_a1)
   COLAB_OLLAMA_NUM_CTX / OLLAMA_NUM_CTX — LLM_PROVIDER=colab(Ollama)일 때만: 요청마다 `options.num_ctx` 로 컨텍스트 창(토큰). 긴 turn_eval_prompt + MT 요약이 기본 4096을 넘기면 빈 응답·파싱 실패가 나기 쉬움 → Colab에서는 보통 16384~32768 권장.
   TURN_EVAL_PROMPT_VARIANT — `legacy` (default): gold intent in prompt (##intent##), full rubrics. `joint`: blind intent + rubrics in one JSON vs gold. `intent_only`: **짧은 프롬프트**로 blind 의도만 (`predicted_intent`+`intent_cot`); 골드 의도와 일치율은 `structural_summary.intent_gold_match` / `turn_eval_runs.json`의 `intent_match`.
   TURN_EVAL_SYSTEM_PROMPT_FILE — if set, UTF-8 file path used as turn_eval template instead of `config4all.json` (`turn_eval_prompt` / `turn_eval_joint_prompt`). Still use `TURN_EVAL_PROMPT_VARIANT=joint` when the file is the joint template.
@@ -69,10 +70,24 @@ MERGED_JSON = Path("data/dataset_conversation/all_intents_numbered.json")
 CONFIG_PATH = Path("code/utils/config4all.json")
 
 
-def turn_eval_run_out_dir(batch_id: str, *, repeat_index: int | None = None) -> Path:
+def _safe_tag_part(s: str, *, max_len: int = 40) -> str:
+    """Normalize text for use in output directory names."""
+    t = re.sub(r"[^A-Za-z0-9._-]+", "_", (s or "").strip())
+    t = t.strip("._-")
+    if not t:
+        return ""
+    return t[:max_len]
+
+
+def turn_eval_run_out_dir(
+    batch_id: str,
+    *,
+    repeat_index: int | None = None,
+    run_tag: str = "",
+) -> Path:
     """
     batch_id format: YYYYMMDD_HHMMSS
-    -> Optimized/YYYY-MM-DD/te_HHMMSS  or  .../te_HHMMSS_rN when repeat_index is set.
+    -> Optimized/YYYY-MM-DD/te_HHMMSS(_<tag>)  or  .../te_HHMMSS(_<tag>)_rN when repeat_index is set.
     """
     if "_" not in batch_id or len(batch_id) < 15:
         raise ValueError(f"batch_id must be YYYYMMDD_HHMMSS, got {batch_id!r}")
@@ -81,18 +96,22 @@ def turn_eval_run_out_dir(batch_id: str, *, repeat_index: int | None = None) -> 
         raise ValueError(f"batch_id must be YYYYMMDD_HHMMSS, got {batch_id!r}")
     y, m, d = date_part[:4], date_part[4:6], date_part[6:8]
     date_dir = f"{y}-{m}-{d}"
+    tag = _safe_tag_part(run_tag)
+    tag_mid = f"_{tag}" if tag else ""
     suffix = f"_r{repeat_index}" if repeat_index is not None else ""
-    return OPTIMIZED_ROOT / date_dir / f"{TURN_EVAL_RUN_DIR_PREFIX}_{time_part}{suffix}"
+    return OPTIMIZED_ROOT / date_dir / f"{TURN_EVAL_RUN_DIR_PREFIX}_{time_part}{tag_mid}{suffix}"
 
 
-def turn_eval_batch_out_dir(batch_id: str) -> Path:
-    """Repeat-batch summary: Optimized/YYYY-MM-DD/te_batch_HHMMSS"""
+def turn_eval_batch_out_dir(batch_id: str, *, run_tag: str = "") -> Path:
+    """Repeat-batch summary: Optimized/YYYY-MM-DD/te_batch_HHMMSS(_<tag>)"""
     if "_" not in batch_id or len(batch_id) < 15:
         raise ValueError(f"batch_id must be YYYYMMDD_HHMMSS, got {batch_id!r}")
     date_part, time_part = batch_id.split("_", 1)
     y, m, d = date_part[:4], date_part[4:6], date_part[6:8]
     date_dir = f"{y}-{m}-{d}"
-    return OPTIMIZED_ROOT / date_dir / f"{TURN_EVAL_RUN_DIR_PREFIX}_batch_{time_part}"
+    tag = _safe_tag_part(run_tag)
+    tag_mid = f"_{tag}" if tag else ""
+    return OPTIMIZED_ROOT / date_dir / f"{TURN_EVAL_RUN_DIR_PREFIX}_batch_{time_part}{tag_mid}"
 
 MODERATOR_PROMPT_TURN_EVAL = """Now the ##round## round of debate for both sides has ended.
 
@@ -336,6 +355,21 @@ def _rubric_gold_aggregate(runs: list[dict]) -> dict:
     }
 
 
+def apply_gold_aggregates_to_summary(runs: list[dict], structural_summary: dict) -> None:
+    """Attach rubric/tier gold rollups to structural_summary (mutates in place)."""
+    rag = _rubric_gold_aggregate(runs)
+    if rag.get("turns_with_rubric_gold", 0):
+        structural_summary["rubric_gold_vs_model"] = rag
+    else:
+        structural_summary.pop("rubric_gold_vs_model", None)
+
+    tag = _tier_score_alignment_aggregate(runs)
+    if tag.get("runs_with_tier_gold", 0):
+        structural_summary["tier_score_alignment"] = tag
+    else:
+        structural_summary.pop("tier_score_alignment", None)
+
+
 def _truncate_msg(s: str, max_len: int) -> str:
     s = (s or "").strip()
     if len(s) <= max_len:
@@ -430,11 +464,13 @@ def build_summary_cards(runs: list[dict]) -> list[str]:
             vs_line = " rubric_target_vs_actual=" + _format_rubric_target_vs_actual(gold_r, _pred_rubric_breakdown(r))
         tg = _normalize_tier_gold(r.get("tier_gold"))
         tier_line = ""
-        if tg and r.get("ok"):
-            pr = _pred_rubric_breakdown(r)
-            if pr:
-                na = sum(1 for sv in pr.values() if _tier_allows_score(tg, sv))
-                tier_line = f" tier_gold={tg} tier_score_cells_aligned={na}/{len(pr)}"
+        if tg:
+            tier_line = f" tier_gold={tg}"
+            if r.get("ok"):
+                pr = _pred_rubric_breakdown(r)
+                if pr:
+                    na = sum(1 for sv in pr.values() if _tier_allows_score(tg, sv))
+                    tier_line += f" tier_cells_aligned={na}/{len(pr)}"
         cards.append(
             f"[id={r['id']}] gold_intent={r.get('intent')} struct_ok={r['ok']}{extra} "
             f"err={r.get('validation_error')!r} text={snippet!r} breakdown={bd!r}{vs_line}{tier_line}"
@@ -460,6 +496,20 @@ def build_turn_eval_digest_for_llm(
     lines.append(
         f"- 평가한 사용자 턴 수: {n}개. 구조 검증(JSON 키·1~5 정수) 통과 {ok_n}건, 실패 {n - ok_n}건."
     )
+    n_tier = sum(1 for r in runs if _normalize_tier_gold(r.get("tier_gold")))
+    n_rubric_g = sum(
+        1
+        for r in runs
+        if _normalize_rubric_dict(r.get("rubric_breakdown_gold"))
+    )
+    lines.append(
+        f"- **골드 메타(데이터셋)**: `tier_gold`가 붙은 턴 **{n_tier}/{n}**, "
+        f"`rubric_breakdown_gold`가 붙은 턴 **{n_rubric_g}/{n}**."
+    )
+    if n_tier and not n_rubric_g:
+        lines.append(
+            "  - (티어만 있고 루브릭 정답 점수가 없으면 아래 **루브릭 정답(target) vs 모델** 절은 생략되고, **티어 vs 점수 정합** 위주로 읽으면 됩니다.)"
+        )
     lines.append("")
 
     if joint_intent_mode or intent_only_mode:
@@ -785,6 +835,8 @@ def run_mad_camel_resume(src_dir: Path, cfg_all: dict, meta_model: str) -> None:
     with open(ss_path, encoding="utf-8") as f:
         structural_summary = json.load(f)
 
+    apply_gold_aggregates_to_summary(runs, structural_summary)
+
     turn_template = ""
     if opt_path.is_file():
         with open(opt_path, encoding="utf-8") as f:
@@ -1021,12 +1073,7 @@ def run_once(
         structural_summary["joint_intent_mode"] = True
     if intent_only_mode:
         structural_summary["intent_only_mode"] = True
-    rubric_agg = _rubric_gold_aggregate(runs)
-    if rubric_agg["turns_with_rubric_gold"]:
-        structural_summary["rubric_gold_vs_model"] = rubric_agg
-    t_agg = _tier_score_alignment_aggregate(runs)
-    if t_agg["runs_with_tier_gold"]:
-        structural_summary["tier_score_alignment"] = t_agg
+    apply_gold_aggregates_to_summary(runs, structural_summary)
     digest = build_turn_eval_digest_for_llm(
         runs,
         joint_intent_mode=joint_intent_mode,
@@ -1174,6 +1221,7 @@ def main() -> None:
     mt_jsonl_raw = (os.getenv("TURN_EVAL_MT_JSONL") or "").strip()
     mt_sample_mode = (os.getenv("TURN_EVAL_MT_SAMPLE_MODE") or "random").strip()
     mt_msg_max = max(200, int(os.getenv("TURN_EVAL_MT_MSG_MAX_CHARS", "2000")))
+    test_name_raw = (os.getenv("TURN_EVAL_TEST_NAME") or "").strip()
 
     system_prompt_file = (os.getenv("TURN_EVAL_SYSTEM_PROMPT_FILE") or "").strip()
 
@@ -1217,10 +1265,12 @@ def main() -> None:
         if not turn_template:
             raise SystemExit("config4all.json missing turn_eval_prompt. Run code/utils/sync_turn_eval_to_config.py")
 
+    dataset_name = ""
     if mt_jsonl_raw:
         mt_path = Path(mt_jsonl_raw)
         if not mt_path.is_file():
             raise SystemExit(f"TURN_EVAL_MT_JSONL not found: {mt_path.resolve()}")
+        dataset_name = mt_path.stem
         dialogue_records = load_mt_jsonl(mt_path)
         try:
             sampled_dialogues = sample_mt_dialogue_records(
@@ -1246,6 +1296,7 @@ def main() -> None:
     else:
         if not MERGED_JSON.is_file():
             raise SystemExit(f"Missing {MERGED_JSON}. Run data/dataset_conversation/merge_intent_datasets.py")
+        dataset_name = MERGED_JSON.stem
         with open(MERGED_JSON, encoding="utf-8") as f:
             all_rows = json.load(f)
         sampled = sample_rows(all_rows, sample_n, seed)
@@ -1262,17 +1313,26 @@ def main() -> None:
 
     eval_model = os.getenv("GEMINI_MODEL", MODEL_NAME)
 
+    tag_parts: list[str] = []
+    if test_name_raw:
+        tag_parts.append(test_name_raw)
+    if dataset_name:
+        tag_parts.append(dataset_name)
+    run_tag = "_".join(_safe_tag_part(p, max_len=28) for p in tag_parts if _safe_tag_part(p, max_len=28))
+
     print(
         f"[turn_eval] 준비 완료 — 평가 턴 수 {len(sampled)}, repeat={repeat}, 모델={eval_model}",
         flush=True,
     )
+    if run_tag:
+        print(f"[turn_eval] output tag: {run_tag}", flush=True)
 
     batch_id = datetime.now().strftime("%Y%m%d_%H%M%S")
     run_dirs: list[Path] = []
 
     for r in range(repeat):
         repeat_idx = (r + 1) if repeat > 1 else None
-        out_dir = turn_eval_run_out_dir(batch_id, repeat_index=repeat_idx)
+        out_dir = turn_eval_run_out_dir(batch_id, repeat_index=repeat_idx, run_tag=run_tag)
         run_once(
             out_dir=out_dir,
             batch_id=batch_id,
@@ -1292,7 +1352,7 @@ def main() -> None:
         run_dirs.append(out_dir)
 
     if repeat > 1:
-        batch_dir = turn_eval_batch_out_dir(batch_id)
+        batch_dir = turn_eval_batch_out_dir(batch_id, run_tag=run_tag)
         batch_dir.mkdir(parents=True, exist_ok=True)
         report = build_consistency_report(run_dirs)
         report["sample_seed"] = seed

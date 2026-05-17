@@ -5,7 +5,7 @@
 
 ## 1. 평가용 데이터셋(Ko-CodeAlpaca) 소스 스크립트 수정
 - **상태**: 보류 중 (DatasetNotFoundError 발생)
-- **할 일**: `scripts/dataset_download.py` 파일 내 다운로드 타겟 데이터셋 교체
+- **할 일**: `scripts/data/dataset_download.py` 파일 내 다운로드 타겟 데이터셋 교체
 - **해결 방향**: `CarrotAI/ko-code-alpaca-QA` 등으로 교체하여 50개 코딩 샘플 데이터 확보.
 
 ## 2. 사용자 의도(Intent) 데이터셋 구축 완료 ✅

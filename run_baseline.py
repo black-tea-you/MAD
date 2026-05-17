@@ -31,7 +31,7 @@ from code.utils.agent import Agent
 # ─────────────────────────────────────────────
 PROVIDER = os.getenv("LLM_PROVIDER", "openai").lower()
 if PROVIDER == "gemini":
-    MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-2.0-flash")
+    MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 elif PROVIDER == "colab":
     MODEL_NAME = os.getenv("COLAB_MODEL", "llama3")
 else:

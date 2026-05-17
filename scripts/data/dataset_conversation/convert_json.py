@@ -2,6 +2,11 @@ import os
 import re
 import json
 
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+DATA_DIR = REPO_ROOT / "data" / "dataset_conversation"
+
 data_dir = r"f:\\Multi-Agents-Debate\\data\\dataset_conversation"
 files = ["CREATION", "DEBUGGING", "REFINEMENT", "EXPLORATION", "FOLLOW_UP", "SETTING"]
 

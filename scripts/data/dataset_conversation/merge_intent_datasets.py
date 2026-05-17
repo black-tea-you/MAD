@@ -3,11 +3,17 @@ Merge category JSON files into a single numbered dataset (id 1..N).
 
 Order is fixed for reproducible ids: CREATION, DEBUGGING, EXPLORATION, FOLLOW_UP,
 HARD_SET, REFINEMENT, SETTING.
+
+Run (repo root):
+  uv run python scripts/data/dataset_conversation/merge_intent_datasets.py
 """
 from __future__ import annotations
 
 import json
 from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+DATA_DIR = REPO_ROOT / "data" / "dataset_conversation"
 
 ORDER = [
     "CREATION.json",
@@ -21,7 +27,7 @@ ORDER = [
 
 
 def main() -> None:
-    base = Path(__file__).resolve().parent
+    base = DATA_DIR
     out: list[dict] = []
     nid = 1
     for name in ORDER:
